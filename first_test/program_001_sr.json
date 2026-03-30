@@ -1,0 +1,187 @@
+{
+    "program": "program_001",
+    "asm": "\nprogram_001_O0.o:     file format elf64-x86-64\n\n\nDisassembly of section .text:\n\n0000000000000000 <_Z18has_close_elementsSt6vectorIfSaIfEEf>:\n   0:\t55                   \tpush   %rbp\n   1:\t48 89 e5             \tmov    %rsp,%rbp\n   4:\t48 83 ec 40          \tsub    $0x40,%rsp\n   8:\t48 89 7d d8          \tmov    %rdi,-0x28(%rbp)\n   c:\t48 89 7d f0          \tmov    %rdi,-0x10(%rbp)\n  10:\tf3 0f 11 45 ec       \tmovss  %xmm0,-0x14(%rbp)\n  15:\tc7 45 e8 00 00 00 00 \tmovl   $0x0,-0x18(%rbp)\n  1c:\t48 8b 7d d8          \tmov    -0x28(%rbp),%rdi\n  20:\t48 63 45 e8          \tmovslq -0x18(%rbp),%rax\n  24:\t48 89 45 d0          \tmov    %rax,-0x30(%rbp)\n  28:\te8 00 00 00 00       \tcall   2d <_Z18has_close_elementsSt6vectorIfSaIfEEf+0x2d>\n  2d:\t48 89 c1             \tmov    %rax,%rcx\n  30:\t48 8b 45 d0          \tmov    -0x30(%rbp),%rax\n  34:\t48 39 c8             \tcmp    %rcx,%rax\n  37:\t0f 83 87 00 00 00    \tjae    c4 <_Z18has_close_elementsSt6vectorIfSaIfEEf+0xc4>\n  3d:\t8b 45 e8             \tmov    -0x18(%rbp),%eax\n  40:\t83 c0 01             \tadd    $0x1,%eax\n  43:\t89 45 e4             \tmov    %eax,-0x1c(%rbp)\n  46:\t48 8b 7d d8          \tmov    -0x28(%rbp),%rdi\n  4a:\t48 63 45 e4          \tmovslq -0x1c(%rbp),%rax\n  4e:\t48 89 45 c8          \tmov    %rax,-0x38(%rbp)\n  52:\te8 00 00 00 00       \tcall   57 <_Z18has_close_elementsSt6vectorIfSaIfEEf+0x57>\n  57:\t48 89 c1             \tmov    %rax,%rcx\n  5a:\t48 8b 45 c8          \tmov    -0x38(%rbp),%rax\n  5e:\t48 39 c8             \tcmp    %rcx,%rax\n  61:\t73 51                \tjae    b4 <_Z18has_close_elementsSt6vectorIfSaIfEEf+0xb4>\n  63:\t48 8b 7d d8          \tmov    -0x28(%rbp),%rdi\n  67:\t48 63 75 e8          \tmovslq -0x18(%rbp),%rsi\n  6b:\te8 00 00 00 00       \tcall   70 <_Z18has_close_elementsSt6vectorIfSaIfEEf+0x70>\n  70:\t48 8b 7d d8          \tmov    -0x28(%rbp),%rdi\n  74:\tf3 0f 10 00          \tmovss  (%rax),%xmm0\n  78:\tf3 0f 11 45 c4       \tmovss  %xmm0,-0x3c(%rbp)\n  7d:\t48 63 75 e4          \tmovslq -0x1c(%rbp),%rsi\n  81:\te8 00 00 00 00       \tcall   86 <_Z18has_close_elementsSt6vectorIfSaIfEEf+0x86>\n  86:\tf3 0f 10 45 c4       \tmovss  -0x3c(%rbp),%xmm0\n  8b:\tf3 0f 5c 00          \tsubss  (%rax),%xmm0\n  8f:\te8 00 00 00 00       \tcall   94 <_Z18has_close_elementsSt6vectorIfSaIfEEf+0x94>\n  94:\t0f 28 c8             \tmovaps %xmm0,%xmm1\n  97:\tf3 0f 10 45 ec       \tmovss  -0x14(%rbp),%xmm0\n  9c:\t0f 2e c1             \tucomiss %xmm1,%xmm0\n  9f:\t76 06                \tjbe    a7 <_Z18has_close_elementsSt6vectorIfSaIfEEf+0xa7>\n  a1:\tc6 45 ff 01          \tmovb   $0x1,-0x1(%rbp)\n  a5:\teb 21                \tjmp    c8 <_Z18has_close_elementsSt6vectorIfSaIfEEf+0xc8>\n  a7:\teb 00                \tjmp    a9 <_Z18has_close_elementsSt6vectorIfSaIfEEf+0xa9>\n  a9:\t8b 45 e4             \tmov    -0x1c(%rbp),%eax\n  ac:\t83 c0 01             \tadd    $0x1,%eax\n  af:\t89 45 e4             \tmov    %eax,-0x1c(%rbp)\n  b2:\teb 92                \tjmp    46 <_Z18has_close_elementsSt6vectorIfSaIfEEf+0x46>\n  b4:\teb 00                \tjmp    b6 <_Z18has_close_elementsSt6vectorIfSaIfEEf+0xb6>\n  b6:\t8b 45 e8             \tmov    -0x18(%rbp),%eax\n  b9:\t83 c0 01             \tadd    $0x1,%eax\n  bc:\t89 45 e8             \tmov    %eax,-0x18(%rbp)\n  bf:\te9 58 ff ff ff       \tjmp    1c <_Z18has_close_elementsSt6vectorIfSaIfEEf+0x1c>\n  c4:\tc6 45 ff 00          \tmovb   $0x0,-0x1(%rbp)\n  c8:\t8a 45 ff             \tmov    -0x1(%rbp),%al\n  cb:\t24 01                \tand    $0x1,%al\n  cd:\t48 83 c4 40          \tadd    $0x40,%rsp\n  d1:\t5d                   \tpop    %rbp\n  d2:\tc3                   \tret\n\nDisassembly of section .text._ZNKSt6vectorIfSaIfEE4sizeEv:\n\n0000000000000000 <_ZNKSt6vectorIfSaIfEE4sizeEv>:\n   0:\t55                   \tpush   %rbp\n   1:\t48 89 e5             \tmov    %rsp,%rbp\n   4:\t48 89 7d f8          \tmov    %rdi,-0x8(%rbp)\n   8:\t48 8b 4d f8          \tmov    -0x8(%rbp),%rcx\n   c:\t48 8b 41 08          \tmov    0x8(%rcx),%rax\n  10:\t48 8b 09             \tmov    (%rcx),%rcx\n  13:\t48 29 c8             \tsub    %rcx,%rax\n  16:\t48 c1 f8 02          \tsar    $0x2,%rax\n  1a:\t48 89 45 f0          \tmov    %rax,-0x10(%rbp)\n  1e:\t48 83 7d f0 00       \tcmpq   $0x0,-0x10(%rbp)\n  23:\t7d 00                \tjge    25 <_ZNKSt6vectorIfSaIfEE4sizeEv+0x25>\n  25:\t48 8b 45 f0          \tmov    -0x10(%rbp),%rax\n  29:\t5d                   \tpop    %rbp\n  2a:\tc3                   \tret\n\nDisassembly of section .text._ZSt3absf:\n\n0000000000000000 <_ZSt3absf>:\n   0:\t55                   \tpush   %rbp\n   1:\t48 89 e5             \tmov    %rsp,%rbp\n   4:\tf3 0f 11 45 fc       \tmovss  %xmm0,-0x4(%rbp)\n   9:\tf3 0f 10 45 fc       \tmovss  -0x4(%rbp),%xmm0\n   e:\t0f 28 0d 00 00 00 00 \tmovaps 0x0(%rip),%xmm1        # 15 <_ZSt3absf+0x15>\n  15:\t66 0f db c1          \tpand   %xmm1,%xmm0\n  19:\t5d                   \tpop    %rbp\n  1a:\tc3                   \tret\n\nDisassembly of section .text._ZNSt6vectorIfSaIfEEixEm:\n\n0000000000000000 <_ZNSt6vectorIfSaIfEEixEm>:\n   0:\t55                   \tpush   %rbp\n   1:\t48 89 e5             \tmov    %rsp,%rbp\n   4:\t48 83 ec 20          \tsub    $0x20,%rsp\n   8:\t48 89 7d f8          \tmov    %rdi,-0x8(%rbp)\n   c:\t48 89 75 f0          \tmov    %rsi,-0x10(%rbp)\n  10:\t48 8b 45 f8          \tmov    -0x8(%rbp),%rax\n  14:\t48 89 45 e8          \tmov    %rax,-0x18(%rbp)\n  18:\t48 8b 7d e8          \tmov    -0x18(%rbp),%rdi\n  1c:\t48 8b 45 f0          \tmov    -0x10(%rbp),%rax\n  20:\t48 89 45 e0          \tmov    %rax,-0x20(%rbp)\n  24:\te8 00 00 00 00       \tcall   29 <_ZNSt6vectorIfSaIfEEixEm+0x29>\n  29:\t48 89 c1             \tmov    %rax,%rcx\n  2c:\t48 8b 45 e0          \tmov    -0x20(%rbp),%rax\n  30:\t48 39 c8             \tcmp    %rcx,%rax\n  33:\t0f 92 c0             \tsetb   %al\n  36:\t34 ff                \txor    $0xff,%al\n  38:\ta8 01                \ttest   $0x1,%al\n  3a:\t75 02                \tjne    3e <_ZNSt6vectorIfSaIfEEixEm+0x3e>\n  3c:\teb 1f                \tjmp    5d <_ZNSt6vectorIfSaIfEEixEm+0x5d>\n  3e:\t48 8d 3d 00 00 00 00 \tlea    0x0(%rip),%rdi        # 45 <_ZNSt6vectorIfSaIfEEixEm+0x45>\n  45:\tbe ef 04 00 00       \tmov    $0x4ef,%esi\n  4a:\t48 8d 15 00 00 00 00 \tlea    0x0(%rip),%rdx        # 51 <_ZNSt6vectorIfSaIfEEixEm+0x51>\n  51:\t48 8d 0d 00 00 00 00 \tlea    0x0(%rip),%rcx        # 58 <_ZNSt6vectorIfSaIfEEixEm+0x58>\n  58:\te8 00 00 00 00       \tcall   5d <_ZNSt6vectorIfSaIfEEixEm+0x5d>\n  5d:\teb 00                \tjmp    5f <_ZNSt6vectorIfSaIfEEixEm+0x5f>\n  5f:\teb 00                \tjmp    61 <_ZNSt6vectorIfSaIfEEixEm+0x61>\n  61:\t48 8b 45 e8          \tmov    -0x18(%rbp),%rax\n  65:\t48 8b 00             \tmov    (%rax),%rax\n  68:\t48 8b 4d f0          \tmov    -0x10(%rbp),%rcx\n  6c:\t48 c1 e1 02          \tshl    $0x2,%rcx\n  70:\t48 01 c8             \tadd    %rcx,%rax\n  73:\t48 83 c4 20          \tadd    $0x20,%rsp\n  77:\t5d                   \tpop    %rbp\n  78:\tc3                   \tret\n",
+    "cfg": {
+        "program_001_abs.dot": {
+            "num_nodes": 0,
+            "num_edges": 0,
+            "edges": []
+        },
+        "program_001_has_close_elements.dot": {
+            "num_nodes": 12,
+            "num_edges": 14,
+            "edges": [
+                [
+                    "BB_0",
+                    "BB_1"
+                ],
+                [
+                    "BB_1",
+                    "BB_10"
+                ],
+                [
+                    "BB_1",
+                    "BB_2"
+                ],
+                [
+                    "BB_10",
+                    "BB_11"
+                ],
+                [
+                    "BB_2",
+                    "BB_3"
+                ],
+                [
+                    "BB_3",
+                    "BB_4"
+                ],
+                [
+                    "BB_3",
+                    "BB_8"
+                ],
+                [
+                    "BB_4",
+                    "BB_5"
+                ],
+                [
+                    "BB_4",
+                    "BB_6"
+                ],
+                [
+                    "BB_5",
+                    "BB_11"
+                ],
+                [
+                    "BB_6",
+                    "BB_7"
+                ],
+                [
+                    "BB_7",
+                    "BB_3"
+                ],
+                [
+                    "BB_8",
+                    "BB_9"
+                ],
+                [
+                    "BB_9",
+                    "BB_1"
+                ]
+            ]
+        },
+        "program_001_operator[].dot": {
+            "num_nodes": 6,
+            "num_edges": 6,
+            "edges": [
+                [
+                    "BB_0",
+                    "BB_1"
+                ],
+                [
+                    "BB_0",
+                    "BB_2"
+                ],
+                [
+                    "BB_1",
+                    "BB_3"
+                ],
+                [
+                    "BB_2",
+                    "BB_3"
+                ],
+                [
+                    "BB_3",
+                    "BB_4"
+                ],
+                [
+                    "BB_4",
+                    "BB_5"
+                ]
+            ]
+        },
+        "program_001_size.dot": {
+            "num_nodes": 2,
+            "num_edges": 1,
+            "edges": [
+                [
+                    "BB_0",
+                    "BB_1"
+                ]
+            ]
+        }
+    },
+    "features": {
+        "Program": "program_001",
+        "Functions": [
+            {
+                "Control Flow": {
+                    "Cyclomatic Complexity": 4,
+                    "Edges": 14,
+                    "Nodes": 12,
+                    "Conditions": 3
+                },
+                "Structural Features": {
+                    "Instruction Count": 59,
+                    "Basic Block Count": 12
+                },
+                "Function Boundaries": {
+                    "Entry Point": "0x00100000",
+                    "Function Size": 211,
+                    "Name": "has_close_elements"
+                }
+            },
+            {
+                "Control Flow": {
+                    "Cyclomatic Complexity": 1,
+                    "Edges": 1,
+                    "Nodes": 2,
+                    "Conditions": 1
+                },
+                "Structural Features": {
+                    "Instruction Count": 14,
+                    "Basic Block Count": 2
+                },
+                "Function Boundaries": {
+                    "Entry Point": "0x001000e0",
+                    "Function Size": 43,
+                    "Name": "size"
+                }
+            },
+            {
+                "Control Flow": {
+                    "Cyclomatic Complexity": 1,
+                    "Edges": 0,
+                    "Nodes": 1,
+                    "Conditions": 0
+                },
+                "Structural Features": {
+                    "Instruction Count": 8,
+                    "Basic Block Count": 1
+                },
+                "Function Boundaries": {
+                    "Entry Point": "0x00100120",
+                    "Function Size": 27,
+                    "Name": "abs"
+                }
+            },
+            {
+                "Control Flow": {
+                    "Cyclomatic Complexity": 2,
+                    "Edges": 6,
+                    "Nodes": 6,
+                    "Conditions": 1
+                },
+                "Structural Features": {
+                    "Instruction Count": 34,
+                    "Basic Block Count": 6
+                },
+                "Function Boundaries": {
+                    "Entry Point": "0x00100140",
+                    "Function Size": 121,
+                    "Name": "operator[]"
+                }
+            }
+        ],
+        "Function Count": 4
+    }
+}

@@ -1,0 +1,98 @@
+import json
+import os
+import re
+
+
+# ---------- LOAD JSON ----------
+def load_json():
+    with open("program_001.json", "r") as f:
+        return json.load(f)
+
+
+# ---------- LOAD ASM ----------
+def load_asm():
+    with open("program_001_O0_asm.txt", "r") as f:
+        return f.read()
+
+
+# ---------- LOAD DOT FILES ----------
+def load_dot_files():
+    dot_files = [f for f in os.listdir(".") if f.endswith(".dot")]
+
+    cfg_data = {}
+
+    for file in dot_files:
+        with open(file, "r") as f:
+            content = f.read()
+
+        # Extract edges from DOT
+        edges = re.findall(r'"?([\w\[\]]+)"?\s*->\s*"?([\w\[\]]+)"?', content)
+
+        nodes = set()
+        for src, dst in edges:
+            nodes.add(src)
+            nodes.add(dst)
+
+        cfg_data[file] = {
+            "num_nodes": len(nodes),
+            "num_edges": len(edges),
+            "edges": edges
+        }
+
+    return cfg_data
+
+
+# ---------- BUILD SR (FUNCTION LEVEL) ----------
+def build_sr():
+    data = load_json()
+    asm = load_asm()
+    cfg = load_dot_files()
+
+    functions = []
+
+    # Loop through each function from JSON
+    for func in data["Functions"]:
+        name = func["Function Boundaries"]["Name"]
+
+        # Find matching CFG file
+        matched_cfg = None
+        for file, cfg_data in cfg.items():
+            if name in file:
+                matched_cfg = cfg_data
+                break
+
+        # Extract instruction count
+        instruction_count = func["Structural Features"]["Instruction Count"]
+
+        # Build function object
+        functions.append({
+            "name": name,
+            "cfg": matched_cfg,
+            "features": func,
+            "semantics": {
+                "complexity": "high" if instruction_count > 40 else "low",
+                "has_loop": matched_cfg and matched_cfg["num_edges"] > matched_cfg["num_nodes"]
+            }
+        })
+
+    # Final SR
+    sr = {
+        "program": "program_001",
+        "functions": functions,
+        "asm": asm
+    }
+
+    return sr
+
+
+# ---------- SAVE ----------
+def save_sr(sr):
+    with open("program_001_sr_v2.json", "w") as f:
+        json.dump(sr, f, indent=4)
+
+
+# ---------- MAIN ----------
+if __name__ == "__main__":
+    sr = build_sr()
+    save_sr(sr)
+    print("✅ SR V2 JSON created successfully!")
