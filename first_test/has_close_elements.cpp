@@ -1,30 +1,27 @@
 #include <vector>
 #include <cmath>
 
-// Function to check if there are any two elements in the list that are within a given threshold
 bool has_close_elements(const std::vector<float>& elements, float threshold) {
-    // Size of the elements vector
+    // Size of the vector
     size_t size = elements.size();
-
-    // If there are fewer than 2 elements, we can't have close elements
+    
+    // If the vector has fewer than 2 elements, return false
     if (size < 2) {
         return false;
     }
 
-    // Check each pair of elements
-    for (size_t i = 0; i < size - 1; ++i) {
-        // Compare the current element with the next elements
+    // Loop through each pair of elements in the vector
+    for (size_t i = 0; i < size; ++i) {
         for (size_t j = i + 1; j < size; ++j) {
-            // Calculate the difference between the two elements
-            float difference = fabs(elements[i] - elements[j]);
-            
-            // If the difference is less than or equal to the threshold, return true
+            // Calculate the absolute difference
+            float difference = std::abs(elements[i] - elements[j]);
+            // Check if the difference is less than or equal to the given threshold
             if (difference <= threshold) {
-                return true;
+                return true; // Close elements found
             }
         }
     }
 
-    // No close elements found
+    // If no close elements were found, return false
     return false;
 }
