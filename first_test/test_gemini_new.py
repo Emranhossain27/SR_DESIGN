@@ -2,7 +2,7 @@ import json
 from google import genai
 
 # 🔑 API key
-client = genai.Client(api_key="AIzaSyDmtnSYewYChPCQSNwxk1yaiId2w2DBt0I")
+client = genai.Client(api_key="")
 
 # ---------- LOAD JSON ----------
 with open("program_001_sr_v3_final.json", "r") as f:

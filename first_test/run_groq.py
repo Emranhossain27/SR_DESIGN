@@ -2,7 +2,7 @@ import json
 from groq import Groq
 
 # 🔑 STEP 1: PUT YOUR API KEY HERE (ONLY THIS LINE YOU CHANGE)
-client = Groq(api_key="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")
+client = Groq(api_key="")
 
 # ---------- STEP 2: LOAD JSON ----------
 with open("program_001_sr_v3_final.json", "r") as f:

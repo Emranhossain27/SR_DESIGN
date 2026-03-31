@@ -2,7 +2,7 @@ import json
 from openai import OpenAI
 
 # 🔑 Put your API key here
-client = OpenAI(api_key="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")
+client = OpenAI(api_key="")
 
 # ---------- LOAD SR JSON ----------
 with open("program_001_sr_v3_final.json", "r") as f:
